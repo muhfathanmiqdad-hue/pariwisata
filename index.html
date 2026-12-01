@@ -1,0 +1,1689 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Egypt Oasis - Wisata Mesir</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #123f36;
+  --green-light: #1e6253;
+  --gold: #c79b50;
+  --sand: #f4ead8;
+  --cream: #fffaf1;
+  --brown: #60452f;
+  --text: #24342f;
+  --muted: #69756e;
+  --border: #e5d9c5;
+  --shadow: 0 15px 40px #18382b12;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+body.loading { overflow: hidden; }
+
+a { color: inherit; text-decoration: none; }
+
+button, input, textarea, select { font: inherit; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+button { cursor: pointer; }
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1180px, calc(100% - 40px));
+  margin: auto;
+}
+
+section {
+  padding: 90px 0;
+  scroll-margin-top: 80px;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  margin: 0;
+  line-height: 1.15;
+}
+
+h2 { font-size: clamp(30px, 4vw, 48px); }
+
+p { line-height: 1.8; }
+
+.section-label {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin-bottom: 42px;
+}
+
+.section-heading p { color: var(--muted); }
+
+/* Loading shimmer */
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: white;
+  transition: opacity .5s, visibility .5s;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-inner { text-align: center; }
+
+.loader-logo {
+  font: 700 34px "Playfair Display", serif;
+  letter-spacing: 2px;
+}
+
+.loader-line {
+  width: 170px;
+  height: 3px;
+  margin: 18px auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-20px); opacity: .4; }
+  50% { opacity: 1; }
+  100% { transform: translateX(20px); opacity: .4; }
+}
+
+/* Navbar and scroll progress */
+
+.progress-track {
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+}
+
+#scrollProgress {
+  width: 0%;
+  height: 100%;
+  background: var(--gold);
+}
+
+.navbar {
+  position: fixed;
+  z-index: 1000;
+  top: 4px;
+  width: 100%;
+  background: rgba(18,63,54,.95);
+  backdrop-filter: blur(15px);
+  transition: background .3s;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 20px;
+}
+
+.logo {
+  color: white;
+  font: 700 24px "Playfair Display", serif;
+  letter-spacing: 1px;
+}
+
+.logo small {
+  display: block;
+  color: #d6c7a7;
+  font: 10px "DM Sans", sans-serif;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: #f4ead8;
+  font-size: 13px;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 8px 0;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width .3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid #ffffff55;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 30px;
+  padding: 14px 24px;
+  background: var(--gold);
+  color: #1c2b23;
+  font-weight: 700;
+  font-size: 13px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s, background .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 25px #c79b5045;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  border-radius: 50%;
+  background: #ffffff35;
+  transform: translate(-50%, -50%);
+  transition: width .5s, height .5s;
+}
+
+.btn:hover::before { width: 300px; height: 300px; }
+
+.btn > * { position: relative; z-index: 1; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+/* Hero */
+
+.hero {
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background: var(--green);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: -8%;
+  background:
+    linear-gradient(90deg, #092a25d9 0%, #123f3670 55%, #123f3633 100%),
+    url("https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+  will-change: transform;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  padding-top: 80px;
+}
+
+.hero-content h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  margin-bottom: 20px;
+  animation: cinematicEntry 1s both;
+}
+
+.hero-content p {
+  max-width: 570px;
+  color: #f4ead8;
+  animation: cinematicEntry 1s .25s both;
+}
+
+.hero-content .btn {
+  animation: cinematicEntry 1s .5s both;
+}
+
+@keyframes cinematicEntry {
+  from { opacity: 0; transform: translateY(35px); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.typewriter {
+  display: inline-block;
+  color: var(--gold);
+  min-height: 1.5em;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  margin-top: 50px;
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 28px;
+  color: white;
+}
+
+.hero-stats span { color: #d7dcd6; font-size: 12px; }
+
+/* About */
+
+.about {
+  background: var(--sand);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-image {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.about-image img { height: 440px; }
+
+.about-image::after {
+  content: "EGYPT";
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  color: white;
+  font: 600 28px "Playfair Display", serif;
+  letter-spacing: 5px;
+  text-shadow: 0 2px 10px #0008;
+}
+
+.about-copy p { color: var(--muted); }
+
+.about-copy .btn { margin-top: 10px; }
+
+/* Destinations */
+
+.destinations { background: var(--cream); }
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-tabs button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 30px;
+  padding: 10px 20px;
+  transition: .3s;
+}
+
+.filter-tabs button.active,
+.filter-tabs button:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.destination-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transform-style: preserve-3d;
+  transition: opacity .3s, transform .3s, box-shadow .3s;
+  will-change: transform;
+}
+
+.destination-card:hover {
+  box-shadow: 0 20px 40px #123f3625;
+}
+
+.destination-card.hidden {
+  display: none;
+}
+
+.card-image {
+  height: 210px;
+  overflow: hidden;
+  position: relative;
+}
+
+.card-image img {
+  height: 100%;
+  transition: transform .6s;
+}
+
+.destination-card:hover .card-image img {
+  transform: scale(1.1);
+}
+
+.card-body { padding: 22px; }
+
+.card-body h3 { font-size: 22px; }
+
+.card-body p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.card-body a {
+  color: var(--green-light);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Skeleton */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e8e0d1;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #ffffff88, transparent);
+  transform: translateX(-100%);
+  animation: skeletonMove 1.5s infinite;
+}
+
+@keyframes skeletonMove {
+  to { transform: translateX(100%); }
+}
+
+/* Gallery */
+
+.gallery { background: var(--green); color: white; }
+
+.gallery .section-heading p { color: #cbd9d1; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-auto-rows: 210px;
+  gap: 14px;
+}
+
+.gallery-item {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transform: translateZ(0);
+}
+
+.gallery-item:first-child { grid-row: span 2; }
+
+.gallery-item img {
+  height: 100%;
+  transition: transform .6s, filter .4s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(.7);
+}
+
+.gallery-item span {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .3s;
+}
+
+.gallery-item:hover span {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Statistics */
+
+.statistics {
+  background: var(--gold);
+  color: #18382b;
+  padding: 45px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  gap: 25px;
+}
+
+.stats-grid strong {
+  font: 700 42px "Playfair Display", serif;
+  display: block;
+}
+
+.stats-grid span { font-size: 13px; }
+
+/* Timeline */
+
+.itinerary { background: var(--sand); }
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  position: relative;
+}
+
+.timeline-card {
+  background: white;
+  border-radius: 14px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.timeline-card .day {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.timeline-card p { color: var(--muted); font-size: 14px; }
+
+/* Before and after */
+
+.compare {
+  background: var(--cream);
+}
+
+.compare-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  height: 400px;
+  user-select: none;
+}
+
+.compare-box img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.compare-before {
+  width: 50%;
+  overflow: hidden;
+  border-right: 3px solid white;
+  z-index: 1;
+}
+
+.compare-before img { width: 100%; max-width: none; }
+
+.compare-range {
+  width: 100%;
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  z-index: 5;
+  accent-color: var(--gold);
+}
+
+/* FAQ */
+
+.faq { background: var(--sand); }
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 50px;
+}
+
+.faq-image {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.faq-image img { height: 390px; }
+
+.faq-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  padding: 20px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.faq-question span { transition: transform .3s; }
+
+.faq-item.open .faq-question span { transform: rotate(45deg); }
+
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .35s;
+}
+
+.faq-answer > div { overflow: hidden; }
+
+.faq-answer p {
+  padding: 0 20px 20px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.faq-item.open .faq-answer { grid-template-rows: 1fr; }
+
+/* Contact */
+
+.contact { background: var(--cream); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+}
+
+.contact-form {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+}
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--cream);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px #1e625318;
+}
+
+.form-group textarea { resize: vertical; }
+
+.form-success {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  color: var(--green-light);
+  font-weight: 700;
+}
+
+.form-success.show {
+  display: flex;
+  animation: cinematicEntry .4s both;
+}
+
+.check-circle {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  display: grid;
+  place-items: center;
+  animation: checkPop .5s;
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.map-box {
+  min-height: 400px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--green);
+  position: relative;
+}
+
+.map-box iframe {
+  width: 100%;
+  height: 400px;
+  border: 0;
+  filter: saturate(.7);
+}
+
+.map-pin {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid white;
+  box-shadow: 0 0 0 0 #c79b50aa;
+  animation: pulse 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 #c79b5088; }
+  70% { box-shadow: 0 0 0 18px #c79b5000; }
+  100% { box-shadow: 0 0 0 0 #c79b5000; }
+}
+
+/* Footer */
+
+footer {
+  background: #092a25;
+  color: #e7e5d9;
+  padding: 65px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 45px;
+}
+
+footer h3 { font-size: 25px; color: white; margin-bottom: 18px; }
+
+footer p, footer a {
+  color: #b9c8bf;
+  font-size: 13px;
+  line-height: 2;
+}
+
+footer a:hover { color: var(--gold); }
+
+.footer-links { display: grid; gap: 4px; }
+
+.footer-bottom {
+  border-top: 1px solid #ffffff1a;
+  margin-top: 40px;
+  padding-top: 20px;
+  font-size: 12px;
+  color: #9aafa4;
+}
+
+/* Reveal */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: .08s; }
+.stagger-2 { transition-delay: .16s; }
+.stagger-3 { transition-delay: .24s; }
+.stagger-4 { transition-delay: .32s; }
+
+/* Lightbox */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: #061c18ee;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  border-radius: 10px;
+  transform: scale(.8);
+  transition: transform .4s;
+}
+
+.lightbox.open img { transform: scale(1); }
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  color: white;
+  background: transparent;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 25px;
+}
+
+/* Floating controls */
+
+.whatsapp,
+.sticky-cta,
+.review-toast {
+  position: fixed;
+  z-index: 800;
+}
+
+.whatsapp {
+  bottom: 25px;
+  right: 25px;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 5px 25px #25d36644;
+  animation: pulse 2s infinite;
+}
+
+.sticky-cta {
+  bottom: 25px;
+  left: 25px;
+  transform: translateY(130px);
+  transition: transform .4s;
+}
+
+.sticky-cta.show { transform: translateY(0); }
+
+.review-toast {
+  right: 25px;
+  bottom: 95px;
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px 18px;
+  font-size: 12px;
+  max-width: 280px;
+  transform: translateY(30px);
+  opacity: 0;
+  transition: .4s;
+}
+
+.review-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Custom cursor */
+
+.cursor-ring {
+  position: fixed;
+  z-index: 5000;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width .25s, height .25s, background .25s;
+  display: none;
+}
+
+.cursor-ring.hovering {
+  width: 50px;
+  height: 50px;
+  background: #c79b501a;
+}
+
+/* Responsive */
+
+@media (min-width: 900px) {
+  .cursor-ring { display: block; }
+}
+
+@media (max-width: 950px) {
+  .destination-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid, .faq-grid, .contact-grid { gap: 30px; }
+  .nav-links { gap: 14px; }
+}
+
+@media (max-width: 700px) {
+  section { padding: 65px 0; }
+
+  .container { width: min(100% - 30px, 1180px); }
+
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: var(--green);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .hero { min-height: 680px; }
+
+  .hero-content { padding-top: 70px; }
+
+  .hero-stats { gap: 20px; }
+
+  .about-grid, .faq-grid, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-grid, .stats-grid, .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 170px;
+  }
+
+  .gallery-item:first-child { grid-row: span 1; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+
+  .sticky-cta { left: 15px; bottom: 15px; }
+
+  .whatsapp { right: 15px; bottom: 15px; }
+
+  .review-toast { right: 15px; bottom: 85px; }
+}
+
+@media (max-width: 440px) {
+  .destination-grid, .stats-grid, .timeline,
+  .footer-grid { grid-template-columns: 1fr; }
+
+  .hero-stats strong { font-size: 24px; }
+
+  .gallery-grid { grid-template-columns: 1fr; }
+
+  .gallery-item:first-child { grid-row: span 1; }
+
+  .gallery-item { height: 220px; }
+
+  .sticky-cta .btn { padding: 12px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body class="loading">
+
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">EGYPT</div>
+    <div class="loader-line"></div>
+    <small>LAND OF TIMELESS WONDERS</small>
+  </div>
+</div>
+
+<div class="progress-track">
+  <div id="scrollProgress"></div>
+</div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      EGYPT
+      <small>LAND OF TIMELESS WONDERS</small>
+    </a>
+
+    <button class="nav-toggle" aria-label="Buka menu">☰</button>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">Tentang</a>
+      <a href="#destinations">Destinasi</a>
+      <a href="#gallery">Galeri</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Kontak</a>
+    </div>
+
+    <a class="btn" href="#contact">Rencanakan Trip →</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="section-label">Jelajahi Keajaiban Mesir</div>
+    <h1>Wisata Mesir<br><span class="typewriter" id="typewriter"></span></h1>
+    <p>
+      Temukan sejarah peradaban kuno, keindahan gurun pasir,
+      dan pesona Sungai Nil dalam perjalanan yang tak terlupakan.
+    </p>
+    <a class="btn" href="#destinations">Jelajahi Sekarang →</a>
+
+    <div class="hero-stats">
+      <div><strong>1.000+</strong><span>Wisatawan</span></div>
+      <div><strong>50+</strong><span>Destinasi</span></div>
+      <div><strong>4.9/5</strong><span>Rating Pengunjung</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-image reveal">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=80" alt="Kuil Mesir kuno">
+    </div>
+    <div class="about-copy reveal stagger-1">
+      <div class="section-label">Tentang Mesir</div>
+      <h2>Negeri Seribu Kisah</h2>
+      <p>
+        Mesir adalah perpaduan sempurna antara sejarah kuno,
+        keindahan alam, dan budaya yang kaya. Dari Piramida Giza
+        hingga pesona Sungai Nil, setiap sudutnya menyimpan cerita.
+      </p>
+      <a class="btn" href="#destinations">Pelajari Lebih Lanjut →</a>
+    </div>
+  </div>
+</section>
+
+<section class="destinations" id="destinations">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="section-label">Destinasi Pilihan</div>
+      <h2>Jelajahi Tempat Impian</h2>
+      <p>Temukan destinasi wisata Mesir berdasarkan kategori favoritmu.</p>
+    </div>
+
+    <div class="filter-tabs reveal">
+      <button class="active" data-filter="all">Semua</button>
+      <button data-filter="sejarah">Sejarah</button>
+      <button data-filter="alam">Alam</button>
+      <button data-filter="budaya">Budaya</button>
+    </div>
+
+    <div class="destination-grid" id="destinationGrid">
+      <article class="destination-card reveal stagger-1" data-category="sejarah">
+        <div class="card-image skeleton">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=700&q=80" alt="Piramida Giza">
+        </div>
+        <div class="card-body">
+          <h3>Piramida Giza</h3>
+          <p>Keajaiban dunia kuno yang megah dan penuh sejarah.</p>
+          <a href="#contact">Lihat Detail →</a>
+        </div>
+      </article>
+
+      <article class="destination-card reveal stagger-2" data-category="sejarah">
+        <div class="card-image skeleton">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=700&q=80" alt="Kuil Luxor">
+        </div>
+        <div class="card-body">
+          <h3>Kuil Luxor</h3>
+          <p>Arsitektur kuno dan peninggalan Firaun yang memukau.</p>
+          <a href="#contact">Lihat Detail →</a>
+        </div>
+      </article>
+
+      <article class="destination-card reveal stagger-3" data-category="alam">
+        <div class="card-image skeleton">
+          <img loading="lazy" src="nil.jpg" alt="Sungai Nil">
+        </div>
+        <div class="card-body">
+          <h3>Sungai Nil</h3>
+          <p>Nikmati pemandangan dan kehidupan di sepanjang sungai.</p>
+          <a href="#contact">Lihat Detail →</a>
+        </div>
+      </article>
+
+      <article class="destination-card reveal stagger-4" data-category="budaya">
+        <div class="card-image skeleton">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=700&q=80" alt="Kota Kairo">
+        </div>
+        <div class="card-body">
+          <h3>Kairo</h3>
+          <p>Kota modern dengan budaya dan sejarah yang kaya.</p>
+          <a href="#contact">Lihat Detail →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="statistics">
+  <div class="container stats-grid">
+    <div><strong class="counter" data-target="1000">0</strong><span>Wisatawan</span></div>
+    <div><strong class="counter" data-target="50">0</strong><span>Destinasi</span></div>
+    <div><strong class="counter" data-target="15">0</strong><span>Tahun Pengalaman</span></div>
+    <div><strong class="counter" data-target="98">0</strong><span>% Kepuasan</span></div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="section-label">Galeri</div>
+      <h2>Pesona Mesir Dalam Bingkai</h2>
+      <p>Jelajahi keindahan Mesir melalui koleksi foto perjalanan.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal stagger-1" data-full="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=90">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80" alt="Piramida Giza">
+        <span>Piramida Giza</span>
+      </div>
+      <div class="gallery-item reveal stagger-2" data-full="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1600&q=90">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=900&q=80" alt="Kuil Mesir">
+        <span>Kuil Mesir</span>
+      </div>
+      <div class="gallery-item reveal stagger-3" data-full="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1600&q=90">
+        <img loading="lazy" src="nil.jpg" alt="Sungai Nil">
+        <span>Sungai Nil</span>
+      </div>
+      <div class="gallery-item reveal stagger-2" data-full="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=1600&q=90">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=900&q=80" alt="Kairo">
+        <span>Kairo</span>
+      </div>
+      <div class="gallery-item reveal stagger-3" data-full="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=90">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80" alt="Gurun Mesir">
+        <span>Gurun Mesir</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="itinerary">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="section-label">Rencana Perjalanan</div>
+      <h2>Itinerary 3 Hari di Mesir</h2>
+      <p>Contoh perjalanan singkat untuk menikmati pesona Mesir.</p>
+    </div>
+
+    <div class="timeline">
+      <article class="timeline-card reveal stagger-1">
+        <span class="day">Hari 01</span>
+        <h3>Menjelajahi Kairo</h3>
+        <p>Mengunjungi Piramida Giza, Sphinx, dan menikmati suasana kota Kairo.</p>
+      </article>
+      <article class="timeline-card reveal stagger-2">
+        <span class="day">Hari 02</span>
+        <h3>Sejarah Luxor</h3>
+        <p>Menjelajahi kuil kuno dan mengenal peninggalan peradaban Firaun.</p>
+      </article>
+      <article class="timeline-card reveal stagger-3">
+        <span class="day">Hari 03</span>
+        <h3>Pesona Sungai Nil</h3>
+        <p>Menikmati pemandangan sungai dan pengalaman budaya lokal.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-image reveal">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1000&q=80" alt="Kuil Mesir">
+    </div>
+
+    <div class="reveal stagger-1">
+      <div class="section-label">FAQ</div>
+      <h2>Pertanyaan yang Sering Diajukan</h2>
+      <br>
+
+      <div class="faq-item">
+        <button class="faq-question">Apa saja destinasi utama Mesir? <span>+</span></button>
+        <div class="faq-answer"><div><p>Piramida Giza, Kairo, Luxor, dan Sungai Nil merupakan beberapa destinasi populer di Mesir.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Kapan waktu terbaik berkunjung? <span>+</span></button>
+        <div class="faq-answer"><div><p>Musim yang lebih sejuk, umumnya Oktober hingga April, sering menjadi pilihan untuk wisata sejarah dan gurun.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Apakah tersedia paket wisata? <span>+</span></button>
+        <div class="faq-answer"><div><p>Website ini menyediakan contoh tampilan paket. Sistem pemesanan dan harga perlu dihubungkan ke layanan backend.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Bagaimana cara menghubungi kami? <span>+</span></button>
+        <div class="faq-answer"><div><p>Gunakan formulir kontak di bawah untuk mengirim pertanyaan atau permintaan informasi perjalanan.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="section-label">Kontak Kami</div>
+      <h2>Rencanakan Petualanganmu</h2>
+      <p>Hubungi kami untuk informasi wisata dan rencana perjalanan ke Mesir.</p>
+    </div>
+
+    <div class="contact-grid">
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-group">
+          <label for="name">Nama Lengkap</label>
+          <input id="name" type="text" placeholder="Masukkan nama" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="nama@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="category">Jenis Pertanyaan</label>
+          <select id="category">
+            <option>Informasi destinasi</option>
+            <option>Paket wisata</option>
+            <option>Kerja sama</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Pesan</label>
+          <textarea id="message" rows="4" placeholder="Tulis pesan..." required></textarea>
+        </div>
+        <button class="btn" type="submit" id="submitBtn">Kirim Pesan →</button>
+        <div class="form-success" id="formSuccess">
+          <span class="check-circle">✓</span>
+          Pesan berhasil dikirim secara lokal!
+        </div>
+      </form>
+
+      <div class="map-box reveal stagger-1">
+        <iframe title="Peta Kairo, Mesir" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=31.18%2C29.96%2C31.35%2C30.12&layer=mapnik&marker=30.0444%2C31.2357"></iframe>
+        <div class="map-pin" title="Lokasi Kairo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>EGYPT</h3>
+        <p>Jelajahi keajaiban Mesir, temukan sejarah, budaya, dan pengalaman tak terlupakan.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">Tentang</a>
+          <a href="#destinations">Destinasi</a>
+          <a href="#gallery">Galeri</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Kontak</a>
+        </div>
+      </div>
+      <div>
+        <h3>Destinasi</h3>
+        <div class="footer-links">
+          <a href="#destinations">Piramida Giza</a>
+          <a href="#destinations">Kuil Luxor</a>
+          <a href="#destinations">Sungai Nil</a>
+          <a href="#destinations">Kairo</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Egypt Oasis. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan gambar">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Tutup gambar">×</button>
+  <img id="lightboxImage" src="" alt="Gambar galeri diperbesar">
+</div>
+
+<a href="https://wa.me/201012345678" target="_blank" rel="noopener" class="whatsapp" aria-label="Hubungi WhatsApp">☏</a>
+
+<div class="sticky-cta" id="stickyCta">
+  <a href="#contact" class="btn">Pesan Paket →</a>
+</div>
+
+<div class="review-toast" id="reviewToast" aria-live="polite"></div>
+
+<div class="cursor-ring" id="cursorRing"></div>
+
+<script>
+"use strict";
+
+/* Loader */
+
+window.addEventListener("load", () => {
+  document.getElementById("loader").classList.add("hidden");
+  document.body.classList.remove("loading");
+});
+
+/* Mobile navbar */
+
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+navToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
+
+/* One scroll handler:
+   progress bar + parallax + sticky CTA */
+
+const progress = document.getElementById("scrollProgress");
+const heroBg = document.querySelector(".hero-bg");
+const stickyCta = document.getElementById("stickyCta");
+let scrollTicking = false;
+
+function updateScroll() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = maxScroll > 0 ? window.scrollY / maxScroll * 100 : 0;
+
+  progress.style.width = percent + "%";
+
+  const heroHeight = document.querySelector(".hero").offsetHeight;
+  heroBg.style.transform = `translateY(${window.scrollY * .18}px)`;
+
+  stickyCta.classList.toggle("show", window.scrollY > heroHeight * .7);
+  scrollTicking = false;
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(updateScroll);
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+/* Typewriter */
+
+const typewriter = document.getElementById("typewriter");
+const phrases = [
+  "Sejarah yang Abadi",
+  "Budaya yang Memesona",
+  "Keindahan Sungai Nil"
+];
+
+let phraseIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeLoop() {
+  const phrase = phrases[phraseIndex];
+  typewriter.textContent = phrase.slice(0, charIndex);
+
+  if (!deleting) {
+    charIndex++;
+    if (charIndex > phrase.length) {
+      deleting = true;
+      setTimeout(typeLoop, 1800);
+      return;
+    }
+  } else {
+    charIndex--;
+    if (charIndex < 0) {
+      deleting = false;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      charIndex = 0;
+    }
+  }
+
+  setTimeout(typeLoop, deleting ? 45 : 85);
+}
+
+typeLoop();
+
+/* Scroll reveal - IntersectionObserver */
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: .12 });
+
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+/* Count-up */
+
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    const counter = entry.target;
+    const target = Number(counter.dataset.target);
+    const duration = 1500;
+    const start = performance.now();
+
+    function animate(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      counter.textContent = Math.floor(eased * target).toLocaleString("id-ID");
+
+      if (progress < 1) requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+    counterObserver.unobserve(counter);
+  });
+}, { threshold: .6 });
+
+document.querySelectorAll(".counter").forEach(el => counterObserver.observe(el));
+
+/* Filter destinations */
+
+const filterButtons = document.querySelectorAll("[data-filter]");
+const destinationCards = document.querySelectorAll(".destination-card");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+
+    destinationCards.forEach(card => {
+      const match = filter === "all" || card.dataset.category === filter;
+
+      card.style.opacity = "0";
+      card.style.transform = "translateY(15px)";
+
+      setTimeout(() => {
+        card.classList.toggle("hidden", !match);
+
+        if (match) {
+          requestAnimationFrame(() => {
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+          });
+        }
+      }, 160);
+    });
+  });
+});
+
+/* 3D tilt kartu */
+
+const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (supportsHover) {
+  document.querySelectorAll(".destination-card").forEach(card => {
+    card.addEventListener("mousemove", event => {
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      const rotateX = ((y / rect.height) - .5) * -8;
+      const rotateY = ((x / rect.width) - .5) * 8;
+
+      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+/* Ripple button */
+
+document.querySelectorAll(".btn").forEach(button => {
+  button.addEventListener("pointermove", event => {
+    const rect = button.getBoundingClientRect();
+    button.style.setProperty("--x", `${event.clientX - rect.left}px`);
+    button.style.setProperty("--y", `${event.clientY - rect.top}px`);
+  });
+});
+
+/* Lightbox */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxClose = document.getElementById("lightboxClose");
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightboxImage.src = "";
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".gallery-item").forEach(item => {
+  item.addEventListener("click", () => {
+    lightboxImage.src = item.dataset.full;
+    lightboxImage.alt = item.querySelector("img").alt;
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  });
+});
+
+lightboxClose.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLightbox();
+});
+
+/* FAQ accordion */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+  button.addEventListener("click", () => {
+    const item = button.parentElement;
+    const wasOpen = item.classList.contains("open");
+
+    document.querySelectorAll(".faq-item").forEach(other => {
+      other.classList.remove("open");
+      other.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+    });
+
+    if (!wasOpen) {
+      item.classList.add("open");
+      button.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
+/* Before / after slider */
+
+const compareRange = document.getElementById("compareRange");
+const compareBefore = document.getElementById("compareBefore");
+
+compareRange.addEventListener("input", () => {
+  compareBefore.style.width = compareRange.value + "%";
+});
+
+/* Contact form demo */
+
+const contactForm = document.getElementById("contactForm");
+const submitBtn = document.getElementById("submitBtn");
+const formSuccess = document.getElementById("formSuccess");
+
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Mengirim...";
+
+  setTimeout(() => {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Kirim Pesan →";
+    formSuccess.classList.add("show");
+    contactForm.reset();
+  }, 900);
+});
+
+/* Custom cursor */
+
+if (supportsHover) {
+  const cursor = document.getElementById("cursorRing");
+
+  document.addEventListener("mousemove", event => {
+    cursor.style.left = event.clientX + "px";
+    cursor.style.top = event.clientY + "px";
+  });
+
+  document.querySelectorAll("a, button, .destination-card, .gallery-item").forEach(el => {
+    el.addEventListener("mouseenter", () => cursor.classList.add("hovering"));
+    el.addEventListener("mouseleave", () => cursor.classList.remove("hovering"));
+  });
+}
+
+/* Toast ulasan contoh */
+
+const toast = document.getElementById("reviewToast");
+const reviews = [
+  "Budi baru saja melihat Paket Kairo!",
+  "Siti memberikan rating 5 bintang.",
+  "Andi tertarik dengan Destinasi Luxor."
+];
+
+let reviewIndex = 0;
+
+function showReview() {
+  toast.textContent = reviews[reviewIndex];
+  toast.classList.add("show");
+
+  setTimeout(() => toast.classList.remove("show"), 4000);
+  reviewIndex = (reviewIndex + 1) % reviews.length;
+}
+
+setTimeout(showReview, 3500);
+setInterval(showReview, 10000);
+</script>
+
+</body>
+</html>
